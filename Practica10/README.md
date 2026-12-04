@@ -391,11 +391,11 @@ teórica, y en la leyenda las varianzas experimental y teórica.
 
 | Normal (Box-Muller)                                                          | Gamma (aceptación-rechazo)                                                 |
 | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| ![Normal]([Simulacion_DistribucionesDeProbabilidad/outputs/graphs/normal.png](https://github.com/Dan-San837/Simulacion/blob/main/docs/normal.png)) | ![Gamma]([Simulacion_DistribucionesDeProbabilidad/outputs/graphs/gamma.png](https://github.com/Dan-San837/Simulacion/blob/main/docs/gamma.png)) |
+| ![Normal](https://github.com/Dan-San837/Simulacion/blob/main/docs/normal.png)) | ![Gamma](https://github.com/Dan-San837/Simulacion/blob/main/docs/gamma.png) |
 
 | Triangular (transformada inversa)                                                    | Poisson (aceptación-rechazo discreto)                                          |
 | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| ![Triangular]([Simulacion_DistribucionesDeProbabilidad/outputs/graphs/triangular.png](https://github.com/Dan-San837/Simulacion/blob/main/docs/triangular.png)) | ![Poisson]([Simulacion_DistribucionesDeProbabilidad/outputs/graphs/poisson.png](https://github.com/Dan-San837/Simulacion/blob/main/docs/poisson.png)) |
+| ![Triangular](https://github.com/Dan-San837/Simulacion/blob/main/docs/triangular.png) | ![Poisson](https://github.com/Dan-San837/Simulacion/blob/main/docs/poisson.png) |
 |                                                                                      |                                                                                |
 
 Notas:
