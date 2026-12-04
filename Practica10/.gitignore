@@ -1,0 +1,21 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Pruebas y cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Archivos de entorno local
+.env
+.env.*
+!.env.example
+
+# Gráficos generados por las simulaciones
+outputs/graphs/*.png
