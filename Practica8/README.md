@@ -2,38 +2,38 @@
 
 ## 1. Descripción del proyecto
 
-- **Objetivo:** Generar 10 000 valores uniformes en \([0,1]\) y transformarlos, mediante el método de la transformada inversa, en variables aleatorias con distribución exponencial para \(\lambda = 0.5\), \(\lambda = 1.0\) y \(\lambda = 2.0\).
+- **Objetivo:** Generar 10 000 valores uniformes en $[0,1]$ y transformarlos, mediante el método de la transformada inversa, en variables aleatorias con distribución exponencial para $\lambda = 0.5$, $\lambda = 1.0$ y $\lambda = 2.0$.
 - **Propósito:** Comparar la media y la varianza experimentales de cada muestra con sus valores teóricos y observar el ajuste de las distribuciones generadas.
 - **Problema resuelto:** Automatizar la generación de las muestras, el cálculo de estadísticas, la presentación de resultados en consola y la generación de gráficas, con implementaciones equivalentes en Python y Java organizadas con el patrón MVC.
 
 ### Fundamento teórico
 
-Si \(U \sim U(0,1)\), entonces la variable
+Si $U \sim U(0,1)$, entonces la variable
 
 $$
 X = -\frac{\ln(1 - U)}{\lambda}
 $$
 
-tiene distribución exponencial con tasa \(\lambda > 0\). El código usa `log1p(-value)`, equivalente a \(\ln(1-U)\), para conservar precisión cuando \(U\) es cercana a cero.
+tiene distribución exponencial con tasa $\lambda > 0$. El código usa `log1p(-value)`, equivalente a $\ln(1-U)$, para conservar precisión cuando $U$ es cercana a cero.
 
 Propiedades teóricas de la distribución exponencial:
 
 | Propiedad | Fórmula |
 |---|---|
-| Función de densidad | \(f(x) = \lambda e^{-\lambda x}\), \(x \ge 0\) |
-| Media | \(E[X] = 1/\lambda\) |
-| Varianza | \(\operatorname{Var}(X) = 1/\lambda^2\) |
+| Función de densidad | $f(x) = \lambda e^{-\lambda x}$, $x \ge 0$ |
+| Media | $E[X] = 1/\lambda$ |
+| Varianza | ${Var}(X) = 1/\lambda^2$ |
 
-Para la distribución uniforme \(U(0,1)\): \(E[U] = 0.5\) y \(\operatorname{Var}(U) = 1/12 \approx 0.083333\).
+Para la distribución uniforme $U(0,1)$: $E[U] = 0.5$ y ${Var}(U) = 1/12 \approx 0.083333$.
 
-Las tres muestras exponenciales se obtienen a partir del **mismo conjunto** de 10 000 valores uniformes; por eso sus errores porcentuales son iguales entre sí. La varianza que se reporta se calcula dividiendo entre \(n\) (varianza poblacional de la muestra), no entre \(n-1\).
+Las tres muestras exponenciales se obtienen a partir del **mismo conjunto** de 10 000 valores uniformes; por eso sus errores porcentuales son iguales entre sí. La varianza que se reporta se calcula dividiendo entre $n$ (varianza poblacional de la muestra), no entre $n-1$.
 
 ### Parámetros predeterminados
 
 | Parámetro | Valor |
 |---|---|
 | Tamaño de muestra | 10 000 |
-| Tasas \(\lambda\) | 0.5, 1.0 y 2.0 |
+| Tasas $\lambda$ | 0.5, 1.0 y 2.0 |
 | Semilla | 42 |
 
 Cada implementación usa su propio generador de números aleatorios (`random.Random` en Python y `java.util.Random` en Java). Con la misma semilla, cada lenguaje reproduce siempre sus propios resultados, pero los valores numéricos de Python y Java no son idénticos entre sí.
@@ -105,13 +105,13 @@ En Windows, sin activar el entorno:
 .\.venv\Scripts\python.exe -m MVC.main
 ```
 
-El programa imprime en consola las estadísticas de la uniforme, los primeros 10 valores exponenciales para \(\lambda=0.5\) y la tabla comparativa de media y varianza teóricas frente a experimentales. Además guarda **tres gráficas PNG** en `Python/MVC/outputs/`:
+El programa imprime en consola las estadísticas de la uniforme, los primeros 10 valores exponenciales para $\lambda=0.5$ y la tabla comparativa de media y varianza teóricas frente a experimentales. Además guarda **tres gráficas PNG** en `Python/MVC/outputs/`:
 
 | Archivo | Contenido |
 |---|---|
-| `uniform_histogram.png` | Histograma de los valores uniformes con la densidad teórica \(= 1\). |
-| `exponential_fit_lambda_0.5.png` | Histograma exponencial para \(\lambda=0.5\) y su densidad teórica. |
-| `lambda_comparison.png` | Comparación de los histogramas y densidades para las tres tasas \(\lambda\). |
+| `uniform_histogram.png` | Histograma de los valores uniformes con la densidad teórica $= 1$. |
+| `exponential_fit_lambda_0.5.png` | Histograma exponencial para $\lambda=0.5$ y su densidad teórica. |
+| `lambda_comparison.png` | Comparación de los histogramas y densidades para las tres tasas $\lambda$. |
 
 Las gráficas se sobrescriben en cada ejecución y se pueden abrir con cualquier visor de imágenes.
 
@@ -157,18 +157,18 @@ Java imprime el mismo tipo de reporte y guarda las tres gráficas PNG en `Java/M
 - **Python:** edita `SimulationConfig` en `Python/MVC/model/simulation.py` (`sample_size`, `lambdas` y `seed`).
 - **Java:** edita `SimulationConfig.defaults()` en `Java/MVC/src/main/java/practica8/model/SimulationConfig.java`.
 
-Ambas implementaciones validan que el tamaño de muestra sea mayor que cero y que todas las tasas \(\lambda\) sean positivas.
+Ambas implementaciones validan que el tamaño de muestra sea mayor que cero y que todas las tasas $\lambda$ sean positivas.
 
 ### 4.4. Resultados esperados
 
 Con los valores predeterminados (semilla 42, 10 000 observaciones) se obtienen errores porcentuales pequeños frente a los valores teóricos. Algunos valores observados al ejecutar:
 
-| Implementación | Media uniforme | Varianza uniforme | \(\lambda=0.5\): media exp. | \(\lambda=0.5\): varianza exp. | Error media | Error varianza |
+| Implementación | Media uniforme | Varianza uniforme | $\lambda=0.5$: media exp. | $\lambda=0.5$: varianza exp. | Error media | Error varianza |
 |---|---|---|---|---|---|---|
 | Python | 0.500251 | 0.082759 | 1.999042 | 4.005809 | 0.0479 % | 0.1452 % |
 | Java | 0.503481 | 0.082308 | 2.011358 | 3.962462 | 0.5679 % | 0.9385 % |
 
-Para \(\lambda=1.0\) y \(\lambda=2.0\), la media teórica es 1.0 y 0.5, y la varianza teórica es 1.0 y 0.25, respectivamente. La media experimental se divide entre 2 al duplicar \(\lambda\), y la varianza entre 4, porque las tres muestras se derivan de las mismas uniformes.
+Para $\lambda=1.0$ y $\lambda=2.0$, la media teórica es 1.0 y 0.5, y la varianza teórica es 1.0 y 0.25, respectivamente. La media experimental se divide entre 2 al duplicar $\lambda$, y la varianza entre 4, porque las tres muestras se derivan de las mismas uniformes.
 
 ## 5. Estructura del proyecto
 
@@ -230,7 +230,7 @@ Las carpetas `Python/MVC/outputs/` y `Java/MVC/outputs/` se generan al ejecutar 
 
 ## 6. Información adicional
 
-- **Funcionalidades:** generación reproducible de valores uniformes, transformada inversa para tres tasas \(\lambda\), cálculo de media y varianza experimentales, comparación con valores teóricos, reporte en consola y tres gráficas PNG por implementación.
+- **Funcionalidades:** generación reproducible de valores uniformes, transformada inversa para tres tasas $\lambda$, cálculo de media y varianza experimentales, comparación con valores teóricos, reporte en consola y tres gráficas PNG por implementación.
 - **Salidas generadas:** tres PNG en `Python/MVC/outputs/` y tres PNG en `Java/MVC/outputs/`. No se versionan; se regeneran al ejecutar el programa.
 
 ### 6.1. Declaración de uso de IA
@@ -243,10 +243,10 @@ Las carpetas `Python/MVC/outputs/` y `Java/MVC/outputs/` se generan al ejecutar 
 
 ### Flujo del proyecto
 
-1. **Configuración:** se define el tamaño de muestra, la semilla y las tasas \(\lambda\).
-2. **Generación uniforme:** se producen 10 000 valores \(U(0,1)\) con la semilla fija.
-3. **Transformada inversa:** se calcula \(X = -\ln(1-U)/\lambda\) para cada tasa.
-4. **Análisis:** se obtienen la media y la varianza experimentales, y se comparan con \(1/\lambda\) y \(1/\lambda^2\).
+1. **Configuración:** se define el tamaño de muestra, la semilla y las tasas $\lambda$.
+2. **Generación uniforme:** se producen 10 000 valores $U(0,1)$ con la semilla fija.
+3. **Transformada inversa:** se calcula $X = -\ln(1-U)/\lambda$ para cada tasa.
+4. **Análisis:** se obtienen la media y la varianza experimentales, y se comparan con $1/\lambda$ y $1/\lambda^2$.
 5. **Presentación:** se imprime el reporte en consola y se guardan las gráficas PNG en la carpeta de salida de cada lenguaje.
 
 ### Solución de problemas frecuentes
