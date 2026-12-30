@@ -75,19 +75,28 @@ Ejecuta los comandos desde la carpeta raíz de la práctica.
 
 ### 3.1. Python
 
+Desde la carpeta `Practica6`, entra a `Python`.
+
+**Linux o macOS:**
+
 ```bash
 cd Python
-
-# Crear y activar un entorno virtual (recomendado)
 python3 -m venv .venv
 source .venv/bin/activate
-
-# Windows PowerShell:
-# .venv\Scripts\Activate.ps1
-
-# Instalar dependencias
 python -m pip install -r requirements.txt
 ```
+
+Si `python3 -m venv` falla en Ubuntu/Debian, instala antes el paquete de entornos virtuales (por ejemplo, `sudo apt install python3-venv`).
+
+**Windows (PowerShell):**
+
+```powershell
+cd Python
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Si `py` no está disponible, usa `python` en su lugar. No es obligatorio activar el entorno: los comandos con `.\.venv\Scripts\python.exe` funcionan directamente. Si prefieres activarlo, usa `.\.venv\Scripts\Activate.ps1`.
 
 ### 3.2. Java
 
@@ -97,11 +106,33 @@ Comprueba que JDK 17 o superior esté instalado. No se requieren dependencias ex
 
 ### 4.1. Ejecutar en Python
 
-Desde la carpeta `Python`:
+Los comandos se ejecutan desde la carpeta `Python`. La salida incluye caracteres como `π`, `χ²` y vocales acentuadas, por lo que se fuerza UTF-8 en la ejecución.
+
+**Linux o macOS:**
 
 ```bash
-python main.py
+cd Python
+source .venv/bin/activate   # si el entorno aún no está activado
+PYTHONUTF8=1 python main.py
 ```
+
+**Windows (PowerShell):**
+
+```powershell
+cd Python
+$env:PYTHONUTF8 = "1"
+.\.venv\Scripts\python.exe main.py
+```
+
+**Windows (CMD):**
+
+```bat
+cd Python
+set "PYTHONUTF8=1"
+.venv\Scripts\python.exe main.py
+```
+
+> En Windows, si no se usa UTF-8, la consola o una salida redirigida puede fallar con `UnicodeEncodeError` al imprimir `χ²` o `π`. Con `PYTHONUTF8=1` (o `PYTHONIOENCODING=utf-8`) el programa se ejecuta sin problemas. Si el entorno virtual está activado, también puedes usar `python main.py` después de definir la variable.
 
 La ejecución predeterminada genera 10 000 valores, aplica ambas pruebas y estima \(\pi\). Para consultar todas las opciones:
 
@@ -119,18 +150,40 @@ python main.py --benchmark
 python main.py --n 10000 --compare-configurations --csv secuencia.csv --plot distribucion.png
 ```
 
+Si no activaste el entorno virtual en Windows, reemplaza `python` por `.\.venv\Scripts\python.exe` en PowerShell o `.venv\Scripts\python.exe` en CMD, y mantén definida la variable `PYTHONUTF8` como se indicó arriba. En Linux o macOS, activa el entorno con `source .venv/bin/activate` antes de usar `python`.
+
 ### 4.2. Ejecutar en Java
 
-Desde la carpeta `Java`:
+Los comandos se ejecutan desde la carpeta `Java`.
+
+**Linux o macOS:**
 
 ```bash
-# Compilar; los archivos .class se guardan en out/
+cd Java
 mkdir -p out
 javac -d out *.java models/*.java
-
-# Ejecutar
 java -cp out main
 ```
+
+**Windows (PowerShell):**
+
+```powershell
+cd Java
+New-Item -ItemType Directory -Force -Path out | Out-Null
+javac -d out *.java models\*.java
+java -cp out main
+```
+
+**Windows (CMD):**
+
+```bat
+cd Java
+mkdir out
+javac -d out *.java models\*.java
+java -cp out main
+```
+
+La clase principal se llama `main` (en minúsculas) y los archivos `.class` se guardan en `out/`.
 
 Para consultar todas las opciones:
 
